@@ -34,7 +34,7 @@ jobs:
         run: |
           $hash = (Get-FileHash dist/Ampersift.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  Ampersift.exe" | Out-File -Encoding ascii dist/Ampersift.exe.sha256
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: |
             dist/Ampersift.exe
