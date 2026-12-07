@@ -1,0 +1,21 @@
+# systemd: Ampersift as a service on a rig (Linux). Copy to /etc/systemd/system/ampersift.service, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now ampersift
+# /etc/ampersift.env holds the secrets (mode 600), one per line:  AMPERSIFT_API_TOKEN=...  AMPERSIFT_METRICS_TOKEN=...  AMPERSIFT_MQTT_PASSWORD=...
+# The service user needs the serial ports (group dialout) and, for a PPK2, its udev rule.
+[Unit]
+Description=Ampersift (unattended: control API, metrics, rolling recordings)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ampersift
+WorkingDirectory=/opt/ampersift
+EnvironmentFile=/etc/ampersift.env
+ExecStart=/opt/ampersift/.venv/bin/python -m app --serve --api 8766 --metrics 9109 --metrics-host 0.0.0.0 \
+    --mqtt broker.lan --mqtt-topic lab/bench1 --mqtt-user rig \
+    --record rig --record-every 24 --record-keep 14 --reconnect 30
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

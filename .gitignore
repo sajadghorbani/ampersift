@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.build-venv/
+venv/
+
+# Packaging
+build/
+dist/
+*.spec
+
+# Recordings and local settings
+recordings/
+*.f32
+*.logic.u8
+hw_validation_report.json
+api_token.txt
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

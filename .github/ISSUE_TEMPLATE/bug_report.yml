@@ -1,0 +1,50 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened instead. Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Ampersift version
+      description: Help > About, or `app.__version__`; say whether it is `Ampersift.exe` or run from source.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows 11, Windows 10, Linux, macOS, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: hardware
+    attributes:
+      label: Data source
+      options: [Simulator, Real PPK2, Real UART, PPK2 and UART, Opened recording, Browser view]
+    validations:
+      required: true
+  - type: textarea
+    id: hardware-details
+    attributes:
+      label: Hardware details
+      description: PPK2 mode (ampere / source), serial port, firmware if known, UART adapter, baud rate. Leave empty for simulator.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Messages and logs
+      description: Text from the Messages panel, the console, or the traceback. For lost-sample problems include the Device Control numbers.
+      render: shell

@@ -1,0 +1,14 @@
+changelog:
+  exclude:
+    labels: [skip-changelog]
+  categories:
+    - title: Features
+      labels: [enhancement]
+    - title: Fixes
+      labels: [bug]
+    - title: Hardware support and validation
+      labels: [hardware]
+    - title: Documentation
+      labels: [documentation]
+    - title: Other changes
+      labels: ["*"]

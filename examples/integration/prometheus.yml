@@ -1,0 +1,17 @@
+# Prometheus: scrape an Ampersift that was started with --metrics (python -m app --serve --metrics 9109 ...).
+# Run:  prometheus --config.file=prometheus.yml        (rules: alerts.yml next to it)
+global:
+  scrape_interval: 5s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: ampersift
+    static_configs:
+      - targets: ["bench-pc:9109"]          # the computer that runs Ampersift; 127.0.0.1:9109 when Prometheus runs there too
+        labels:
+          rig: bench1
+    # Only when Ampersift was started with --metrics-token / --metrics-token-file (needed for anything but 127.0.0.1):
+    # authorization:
+    #   credentials_file: /etc/prometheus/ampersift.token

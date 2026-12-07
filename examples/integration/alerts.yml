@@ -1,0 +1,38 @@
+# Prometheus alert rules for a rig that runs unattended. The metric names are the ones Ampersift publishes (docs/SCRIPTING.md, "Publishing").
+groups:
+  - name: ampersift
+    rules:
+      - alert: AmpersiftNotScraped
+        expr: up{job="ampersift"} == 0
+        for: 1m
+        annotations:
+          summary: "Ampersift on {{ $labels.instance }} does not answer"
+
+      - alert: SourceNotDelivering
+        expr: ampersift_device_up == 0
+        for: 2m
+        annotations:
+          summary: "{{ $labels.source }} ({{ $labels.kind }}) is not connected or not delivering"
+
+      - alert: ReadingsLost
+        expr: increase(ampersift_device_dropped_total[5m]) > 0
+        annotations:
+          summary: "{{ $labels.source }} lost readings in the last 5 minutes"
+
+      - alert: ChannelWentQuiet
+        expr: ampersift_channel_age_seconds > 30
+        for: 1m
+        annotations:
+          summary: "{{ $labels.source }} / {{ $labels.channel }}: the newest value is {{ $value | humanizeDuration }} old"
+
+      # An example of a limit on a measurement: the average current of the PPK2 named "PPK A" over five minutes (A). Adapt the names and the number.
+      - alert: CurrentTooHigh
+        expr: avg_over_time(ampersift_channel_value{source="PPK A", channel="I"}[5m]) > 50e-6
+        for: 5m
+        annotations:
+          summary: "{{ $labels.source }} averages {{ $value | humanize }} A"
+
+      - alert: CaptureRuleFiring
+        expr: increase(ampersift_capture_fires_total[10m]) > 0
+        annotations:
+          summary: "capture rule {{ $labels.rule }} fired"

@@ -1,0 +1,14 @@
+Hantek 6022BE / 6022BL firmware (Cypress FX2LP)
+================================================
+
+fx2lafw-hantek-6022be.fw and fx2lafw-hantek-6022bl.fw are the binaries of the sigrok project's "fx2lafw" firmware, taken unchanged from
+
+    sigrok-firmware-fx2lafw-bin-0.1.7.tar.gz   (2019-11-14)
+    https://sigrok.org/download/binary/sigrok-firmware-fx2lafw/
+
+They are free software under the GNU General Public License, version 2 or later (the library parts under the LGPL): see COPYING and
+COPYING.LESSER in this folder, and README.sigrok for the project's own description. The complete corresponding source code is available
+from the sigrok project: https://sigrok.org/wiki/Fx2lafw (git://sigrok.org/sigrok-firmware-fx2lafw). Ampersift only loads these files
+into the oscilloscope's RAM through USB (devices/fx2.py); it does not link against them or modify them.
+
+Both files belong to the "sigrok" firmware family (the sample-rate codes of Hantek's own firmware).

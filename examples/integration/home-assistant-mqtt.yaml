@@ -1,0 +1,24 @@
+# Home Assistant: show Ampersift's numbers as sensors (configuration.yaml, or a file it includes).
+# Start Ampersift with:  python -m app --serve --mqtt <broker> --mqtt-topic ampersift --mqtt-retain
+# The topic of a channel is  ampersift/channel/<source>/<channel>  (a name with / + # in it has them replaced by _); the payload is JSON, "value" is the number.
+mqtt:
+  sensor:
+    - name: "Bench PPK current"
+      state_topic: "ampersift/channel/Sim PPK A/I"              # the source and channel as the application names them
+      value_template: "{{ (value_json.value | float * 1000000) | round(1) }}"
+      unit_of_measurement: "µA"
+      state_class: measurement
+      availability_topic: "ampersift/status"                    # online while Ampersift runs, offline when it stops (a last will)
+      payload_available: "online"
+      payload_not_available: "offline"
+
+    - name: "Bench PPK state"
+      state_topic: "ampersift/device/Sim PPK A/state"           # running, stalled, idle, error ...
+      availability_topic: "ampersift/status"
+
+  binary_sensor:
+    - name: "Bench PPK delivering"
+      state_topic: "ampersift/device/Sim PPK A/state"
+      payload_on: "running"
+      payload_off: "error"
+      availability_topic: "ampersift/status"

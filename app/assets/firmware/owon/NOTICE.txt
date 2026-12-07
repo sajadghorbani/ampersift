@@ -1,0 +1,12 @@
+OWON VDS1022 / VDS1022I FPGA firmware
+=====================================
+
+The VDS1022_FPGAV<n>_*.bin files are the FPGA images that the oscilloscope needs at every power-up. They were taken unchanged from the
+"fwr" folder of https://github.com/florentbr/OWON-VDS1022 (master, 2026-10), where they are published without a licence. They are the
+property of OWON (Fujian Lilliput Optoelectronics Technology Co., Ltd.); they are included here at the project owner's decision so that
+the application works without a separate download, and they may have to be removed if OWON or the repository's author objects.
+
+Which file the application uses is decided by the scope: the hardware version stored in its flash selects the FPGA generation (V1, V2,
+V3 ... ) and the file VDS1022_FPGAV<generation>_*.bin is loaded (devices/owon_native.py).
+
+Sizes (bytes): V1 149554, V2 169216, V3 / V4 / V5 221368.

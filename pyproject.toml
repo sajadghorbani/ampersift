@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ippk"
+version = "2.0.0"
+description = "Multi-device PPK2 power profiling and UART analysis for embedded firmware development"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0,<3",
+    "pyserial>=3.5,<4",
+    "ppk2-api>=0.9.2,<1",
+    "PyQt6>=6.6",
+    "pyqtgraph>=0.13.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+otii = ["otii-tcp-client>=1.0.9"]      # Qoitech Otii Arc / Arc Pro (through the Otii application)
+datasheet = ["pypdf>=4"]               # battery datasheet import (Battery Simulation tab)
+visa = ["pyvisa>=1.13", "pyvisa-py>=0.7"]   # Tektronix DPO4034 and other VISA instruments (USB-TMC / VXI-11)
+luxprobe = ["opencv-python-headless>=4.8"]   # LuxProbe: OpenCV cameras and video files, a faster perspective warp (the vision core itself is numpy only)
+neural = ["onnxruntime>=1.17", "ai-edge-litert>=1.2"]   # LuxProbe: the neural digit / pointer decoders run .onnx (onnxruntime) and .tflite (ai-edge-litert) models you provide
+ocr = ["pytesseract>=0.3", "Pillow>=10", "onnxruntime>=1.17"]   # LuxProbe: the optional Tesseract and ONNX text engines of the LCD / OLED reader (Tesseract itself is a program to install)
+
+[project.scripts]
+ippk = "app.main:run"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+"app.luxprobe" = ["models/*.npz"]      # LuxProbe's built-in digit model
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
